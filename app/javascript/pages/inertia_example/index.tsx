@@ -33,9 +33,7 @@ export default function InertiaExample(
 
       <div className={cs.footer}>
         <div className={cs.card}>
-          <p>
-            Edit <code>app/javascript/pages/inertia_example/index.tsx</code> and save to test <abbr title="Hot Module Replacement">HMR</abbr>.
-          </p>
+          <p>🐸 <strong>Pullfrog is watching this repo.</strong> Open a PR and it will automatically review your code.</p>
         </div>
 
         <ul>
