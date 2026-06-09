@@ -1,0 +1,53 @@
+service: testapp
+image: your-user/testapp
+
+servers:
+  web:
+    - YOUR_SERVER_IP
+
+  workers:
+    hosts:
+      - YOUR_SERVER_IP
+    cmd: bin/jobs
+
+
+# Let's Encrypt SSL via kamal-proxy. If using Cloudflare, set SSL/TLS mode to "Full".
+proxy:
+  ssl: true
+  host: your-app.example.com
+
+registry:
+  # server: ghcr.io  # uncomment to use GitHub Container Registry
+  username: your-user
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - RAILS_MASTER_KEY
+    - DB_HOST
+    - DB_USERNAME
+    - DB_PASSWORD
+  clear:
+    RAILS_SERVE_STATIC_FILES: "true"
+    DB_NAME: testapp_production
+    CACHE_DB_NAME: testapp_cache_production
+    QUEUE_DB_NAME: testapp_queue_production
+    CABLE_DB_NAME: testapp_cable_production
+    RAILS_PULSE_DB_NAME: testapp_rails_pulse_production
+    # WEB_CONCURRENCY: 2  # set to number of vCPUs on your server
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+volumes:
+  - "testapp_storage:/rails/storage"
+
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+  # remote: ssh://docker@docker-builder-server  # faster amd64 builds on Apple Silicon

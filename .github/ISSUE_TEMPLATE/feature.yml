@@ -1,0 +1,27 @@
+name: Feature / Spec
+description: Define a feature or technical specification
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Goal
+      description: What are we solving or building?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: High-level approach
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical Notes
+      description: Models, routes, components, edge cases
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: "- [ ] item"
