@@ -208,7 +208,7 @@ GEM
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
       railties (>= 6.0.0)
-    inertia_rails (3.21.1)
+    inertia_rails (3.21.2)
       railties (>= 6)
     io-console (0.8.2)
     io-event (1.16.1)
@@ -225,7 +225,7 @@ GEM
     js-routes (2.3.7)
       railties (>= 5)
       sorbet-runtime
-    json (2.19.8)
+    json (2.19.9)
     kamal (2.11.0)
       activesupport (>= 7.0)
       base64 (~> 0.2)
