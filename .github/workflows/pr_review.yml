@@ -22,7 +22,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Review PR
-        uses: pullfrog/pullfrog@v0
+        uses: pullfrog/pullfrog@v0.1.46
         with:
           prompt: |
             Review the open pull request for this Ruby on Rails application.
